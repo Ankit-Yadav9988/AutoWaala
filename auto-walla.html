@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛺 Auto Walla - Classic Old Hindi Songs Player | Bollywood Music</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Auto Walla - Listen to classic old Hindi songs and Bollywood music. A nostalgic music player featuring timeless Indian melodies with an authentic auto-rickshaw theme.">
+    <meta name="keywords" content="old hindi songs, bollywood music, classic indian songs, retro hindi music, auto walla, indian music player, purane gaane, hindi gaane">
+    <meta name="author" content="Auto Walla">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourwebsite.com/">
+    <meta property="og:title" content="🛺 Auto Walla - Classic Old Hindi Songs Player">
+    <meta property="og:description" content="Listen to classic old Hindi songs and Bollywood music with Auto Walla - A nostalgic music player experience.">
+    <meta property="og:image" content="https://yourwebsite.com/auto-rickshaw.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://yourwebsite.com/">
+    <meta property="twitter:title" content="🛺 Auto Walla - Classic Old Hindi Songs Player">
+    <meta property="twitter:description" content="Listen to classic old Hindi songs and Bollywood music with Auto Walla - A nostalgic music player experience.">
+    <meta property="twitter:image" content="https://yourwebsite.com/auto-rickshaw.png">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛺</text></svg>">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(180deg, #87CEEB 0%, #98D8C8 40%, #F7DC6F 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            margin-top: 20px;
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+            color: #333;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 3px 3px 0px rgba(0,0,0,0.3), 0 0 10px #fff; }
+            to { text-shadow: 3px 3px 0px rgba(0,0,0,0.3), 0 0 20px #fff, 0 0 30px #FFD700; }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            color: #333;
+        }
+
+        .auto-container {
+            position: fixed;
+            bottom: 140px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            background: transparent;
+        }
+
+        .auto-img {
+            width: 400px;
+            height: auto;
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.5));
+            animation: autoVibrate 0.1s ease-in-out infinite;
+        }
+
+        @keyframes autoVibrate {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-1px) rotate(0.3deg); }
+            75% { transform: translateY(1px) rotate(-0.3deg); }
+        }
+
+        .controls {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px 20px;
+            margin: 20px auto;
+            max-width: 600px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        .song-info {
+            margin-bottom: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            min-height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        button {
+            background: rgba(255, 255, 255, 0.25);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            color: #333;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        button:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .play-pause {
+            font-size: 1.5rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            padding: 0;
+        }
+
+        .volume-control {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        input[type="range"] {
+            width: 150px;
+            height: 6px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.3);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #F39C12);
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #F39C12);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .road {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: #444;
+            z-index: 5;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+        }
+
+        .road-line {
+            position: absolute;
+            top: 50%;
+            width: 80px;
+            height: 4px;
+            background: #FFF;
+            animation: road-move 1.2s linear infinite;
+        }
+
+        @keyframes road-move {
+            0% { left: 100%; }
+            100% { left: -100px; }
+        }
+
+        .road-line:nth-child(1) { animation-delay: 0s; }
+        .road-line:nth-child(2) { animation-delay: 0.2s; }
+        .road-line:nth-child(3) { animation-delay: 0.4s; }
+        .road-line:nth-child(4) { animation-delay: 0.6s; }
+        .road-line:nth-child(5) { animation-delay: 0.8s; }
+        .road-line:nth-child(6) { animation-delay: 1s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛺 AUTO WALLA 🛺</h1>
+        <p class="subtitle">Classic Hits from the Streets</p>
+
+        <div class="auto-container">
+            <img src="auto-rickshaw.png?v=2" alt="Auto Rickshaw" class="auto-img" id="autoImg">
+        </div>
+
+        <div class="controls">
+            <div class="song-info" id="songInfo">Press Play to Start</div>
+
+            <div class="buttons">
+                <button class="play-pause" onclick="togglePlay()" id="playBtn">▶️</button>
+                <button onclick="prevSong()">⏮️ Prev</button>
+                <button onclick="nextSong()">Next ⏭️</button>
+            </div>
+
+            <div class="volume-control">
+                <span>🔊</span>
+                <input type="range" min="0" max="100" value="70" id="volumeSlider" oninput="changeVolume()">
+                <span id="volumeValue">70%</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="road">
+        <div class="road-line"></div>
+        <div class="road-line"></div>
+        <div class="road-line"></div>
+        <div class="road-line"></div>
+        <div class="road-line"></div>
+        <div class="road-line"></div>
+    </div>
+
+    <audio id="audioPlayer"></audio>
+
+    <script>
+        // Classic Bollywood and Hindi songs playlist
+        // TO ADD YOUR SONGS:
+        // 1. Create a "songs" folder in D:\AutoWaala\
+        // 2. Put your downloaded MP3 files in that folder
+        // 3. Update the "file" path below to match your MP3 filenames
+        // Example: { name: "Yeh Dosti", file: "songs/yeh-dosti.mp3" }
+        const songs = [
+            { name: "Mujhse_Mohabbat_Ka_Izhaa", file: "songs/Mujhse_Mohabbat_Ka_Izhaa.mp3" },
+            { name: "Old Hindi Song 2", file: "songs/song2.mp3" },
+            { name: "Old Hindi Song 3", file: "songs/song3.mp3" },
+            { name: "Old Hindi Song 4", file: "songs/song4.mp3" },
+            { name: "Old Hindi Song 5", file: "songs/song5.mp3" },
+            { name: "Old Hindi Song 6", file: "songs/song6.mp3" },
+            { name: "Old Hindi Song 7", file: "songs/song7.mp3" },
+            { name: "Old Hindi Song 8", file: "songs/song8.mp3" },
+        ];
+
+        let currentSongIndex = 0;
+        let isPlaying = false;
+
+        const audioPlayer = document.getElementById('audioPlayer');
+        const songInfo = document.getElementById('songInfo');
+        const playBtn = document.getElementById('playBtn');
+
+        // Load song
+        function loadSong(index) {
+            songInfo.textContent = `🎵 ${songs[index].name} 🎵`;
+            audioPlayer.src = songs[index].file;
+        }
+
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                playBtn.textContent = '⏸️';
+                audioPlayer.play().catch(err => {
+                    console.error('Play error:', err);
+                    songInfo.textContent = '❌ Song file not found! Add MP3s to songs folder';
+                    isPlaying = false;
+                    playBtn.textContent = '▶️';
+                });
+            } else {
+                playBtn.textContent = '▶️';
+                audioPlayer.pause();
+            }
+        }
+
+        function nextSong() {
+            currentSongIndex = (currentSongIndex + 1) % songs.length;
+            loadSong(currentSongIndex);
+            if (isPlaying) {
+                audioPlayer.play();
+            }
+        }
+
+        function prevSong() {
+            currentSongIndex = (currentSongIndex - 1 + songs.length) % songs.length;
+            loadSong(currentSongIndex);
+            if (isPlaying) {
+                audioPlayer.play();
+            }
+        }
+
+        function changeVolume() {
+            const volume = document.getElementById('volumeSlider').value;
+            document.getElementById('volumeValue').textContent = volume + '%';
+            audioPlayer.volume = volume / 100;
+        }
+
+        // Auto-play next song when current song ends
+        audioPlayer.addEventListener('ended', function() {
+            nextSong();
+        });
+
+        // Load first song info and set volume
+        loadSong(currentSongIndex);
+        changeVolume();
+    </script>
+</body>
+</html>
