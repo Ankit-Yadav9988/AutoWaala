@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛺 Auto Walla - Classic Old Hindi Songs Player | Bollywood Retro Music Online Free</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Auto Walla - Free online music player for classic old Hindi songs, Bollywood retro music, and timeless Indian melodies. Listen to purane gaane, 90s hits, and vintage Bollywood songs with authentic auto-rickshaw theme.">
+    <meta name="keywords" content="old hindi songs, purane gaane, bollywood music, classic indian songs, retro hindi music, 90s bollywood songs, vintage hindi songs, old hindi songs online, free hindi music player, auto walla, indian music player, hindi gaane, old songs, bollywood classics, retro music india">
+    <meta name="author" content="Auto Walla">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://auto-waala.vercel.app/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://auto-waala.vercel.app/">
+    <meta property="og:title" content="🛺 Auto Walla - Classic Old Hindi Songs Player | Free Bollywood Music">
+    <meta property="og:description" content="Listen to classic old Hindi songs and Bollywood retro music online for free. Experience nostalgia with Auto Walla music player.">
+    <meta property="og:image" content="https://auto-waala.vercel.app/auto-rickshaw.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://auto-waala.vercel.app/">
+    <meta property="twitter:title" content="🛺 Auto Walla - Classic Old Hindi Songs Player">
+    <meta property="twitter:description" content="Free online music player for classic old Hindi songs and Bollywood retro music. Listen to purane gaane with Auto Walla.">
+    <meta property="twitter:image" content="https://auto-waala.vercel.app/auto-rickshaw.png">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛺</text></svg>">
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛺</text></svg>">
+
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Auto Walla",
+      "description": "Free online music player for classic old Hindi songs and Bollywood retro music",
+      "url": "https://auto-waala.vercel.app/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "ratingCount": "1"
+      }
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(180deg, #87CEEB 0%, #98D8C8 40%, #F7DC6F 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 10px;
+            margin-top: 20px;
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+            color: #333;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 3px 3px 0px rgba(0,0,0,0.3), 0 0 10px #fff; }
+            to { text-shadow: 3px 3px 0px rgba(0,0,0,0.3), 0 0 20px #fff, 0 0 30px #FFD700; }
+        }
+
+        .subtitle {
+            font-size: clamp(0.9rem, 3vw, 1.2rem);
+            margin-bottom: 40px;
+            opacity: 0.9;
+            color: #333;
+        }
+
+        .description {
+            font-size: clamp(0.8rem, 2.5vw, 1rem);
+            margin: 20px auto;
+            max-width: 600px;
+            color: #333;
+            line-height: 1.6;
+            padding: 0 15px;
+        }
+
+        .auto-container {
+            position: fixed;
+            bottom: 140px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            background: transparent;
+        }
+
+        .auto-img {
+            width: clamp(250px, 50vw, 400px);
+            height: auto;
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.5));
+            animation: autoVibrate 0.1s ease-in-out infinite;
+        }
+
+        @keyframes autoVibrate {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-1px) rotate(0.3deg); }
+            75% { transform: translateY(1px) rotate(-0.3deg); }
+        }
+
+        .controls {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px 20px;
+            margin: 20px auto;
+            max-width: 600px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        .song-info {
+            margin-bottom: 12px;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+            font-weight: bold;
+            min-height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        button {
+            background: rgba(255, 255, 255, 0.25);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            color: #333;
+            padding: 8px 20px;
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        button:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .play-pause {
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+            width: clamp(45px, 10vw, 50px);
+            height: clamp(45px, 10vw, 50px);
+            border-radius: 50%;
+            padding: 0;
+        }
+
+        .volume-control {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        input[type="range"] {
+            width: clamp(120px, 30vw, 150px);
+            height: 6px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.3);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #F39C12);
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #F39C12);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .road {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: clamp(100px, 20vh, 150px);
+            background: #444;
+            z-index: 5;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+        }
+
+        .road-line {
+            position: absolute;
+            top: 50%;
+            width: clamp(50px, 10vw, 80px);
+            height: 4px;
+            background: #FFF;
+            animation: road-move 1.2s linear infinite;
+        }
+
+        @keyframes road-move {
+            0% { left: 100%; }
+            100% { left: -100px; }
+        }
+
+        .road-line:nth-child(1) { animation-delay: 0s; }
+        .road-line:nth-child(2) { animation-delay: 0.2s; }
+        .road-line:nth-child(3) { animation-delay: 0.4s; }
+        .road-line:nth-child(4) { animation-delay: 0.6s; }
+        .road-line:nth-child(5) { animation-delay: 0.8s; }
+        .road-line:nth-child(6) { animation-delay: 1s; }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 768px) {
+            .auto-container {
+                bottom: 120px;
+            }
+
+            .controls {
+                padding: 12px 15px;
+            }
+
+            button {
+                padding: 6px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                margin-top: 10px;
+            }
+
+            .subtitle {
+                margin-bottom: 20px;
+            }
+
+            .auto-container {
+                bottom: 100px;
+            }
+
+            .description {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Instagram Badge */
+        .instagram-badge {
+            position: fixed;
+            bottom: 160px;
+            right: 20px;
+            z-index: 25;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            animation: bounceIn 1s ease-out;
+        }
+
+        .instagram-badge:hover {
+            transform: scale(1.1) rotate(-5deg);
+            box-shadow: 0 12px 30px rgba(188, 24, 136, 0.5);
+        }
+
+        .instagram-badge svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Playlist Container */
+        .playlist-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 600px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            max-height: 400px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .playlist-container.show {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .playlist-header {
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .playlist-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #333;
+        }
+
+        .playlist-item:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateX(5px);
+        }
+
+        .playlist-item.active {
+            background: rgba(255, 215, 0, 0.3);
+            border: 2px solid #FFD700;
+            font-weight: bold;
+        }
+
+        .playlist-number {
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+            color: #666;
+        }
+
+        .playlist-item.active .playlist-number {
+            color: #FF6B35;
+        }
+
+        .playlist-name {
+            flex: 1;
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+        }
+
+        .playlist-playing-icon {
+            font-size: 1rem;
+            animation: musicalNote 1s ease-in-out infinite;
+        }
+
+        @keyframes musicalNote {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        /* Lyrics Container */
+        .lyrics-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 600px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .lyrics-container.show {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .lyrics-header {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .lyrics-text {
+            color: #333;
+            line-height: 2.5;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            text-align: center;
+            white-space: pre-line;
+        }
+
+        .lyrics-line {
+            opacity: 0.3;
+            transition: all 0.3s ease;
+            padding: 5px 0;
+        }
+
+        .lyrics-line.active {
+            opacity: 1;
+            font-weight: bold;
+            color: #FF6B35;
+            transform: scale(1.05);
+            text-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+        }
+
+        .lyrics-toggle {
+            background: rgba(255, 215, 0, 0.3);
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            color: #333;
+            padding: 8px 20px;
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .lyrics-toggle:hover {
+            background: rgba(255, 215, 0, 0.5);
+            transform: scale(1.05);
+        }
+
+        /* Hide decorations */
+        .auto-decorations {
+            display: none;
+        }
+
+        /* Moving Background Elements */
+        .background-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.3;
+            animation: moveCloud 30s linear infinite;
+        }
+
+        .cloud:nth-child(1) {
+            top: 10%;
+            left: -10%;
+            animation-duration: 35s;
+            animation-delay: 0s;
+        }
+
+        .cloud:nth-child(2) {
+            top: 25%;
+            left: -15%;
+            animation-duration: 45s;
+            animation-delay: 5s;
+        }
+
+        .cloud:nth-child(3) {
+            top: 40%;
+            left: -10%;
+            animation-duration: 40s;
+            animation-delay: 10s;
+        }
+
+        @keyframes moveCloud {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(120vw); }
+        }
+
+        /* Enhanced Road with Side Lines */
+        .road-edge {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 2px;
+            background: #FFD700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Progress Bar - Optional Enhancement */
+        .song-progress {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .song-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        /* Keywords section for SEO */
+        .seo-content {
+            position: absolute;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .instagram-badge {
+                bottom: 140px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
+            }
+
+            .instagram-badge svg {
+                width: 24px;
+                height: 24px;
+            }
+
+            .auto-decorations {
+                bottom: 220px;
+            }
+
+            .decoration-string {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .instagram-badge {
+                bottom: 120px;
+                width: 40px;
+                height: 40px;
+            }
+
+            .instagram-badge svg {
+                width: 22px;
+                height: 22px;
+            }
+
+            .auto-decorations {
+                bottom: 180px;
+            }
+
+            .cloud {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements (Clouds) -->
+    <div class="background-elements">
+        <div class="cloud">☁️</div>
+        <div class="cloud">☁️</div>
+        <div class="cloud">☁️</div>
+    </div>
+
+    <div class="container">
+        <h1>🛺 AUTO WALLA 🛺</h1>
+        <p class="subtitle">Classic Hits from the Streets</p>
+
+        <div class="auto-container">
+            <img src="auto-rickshaw.png?v=2" alt="Indian Auto Rickshaw - Auto Walla Music Player" class="auto-img" id="autoImg">
+        </div>
+
+        <div class="controls">
+            <div class="song-info" id="songInfo">Press Play to Start</div>
+
+            <div class="buttons">
+                <button class="play-pause" onclick="togglePlay()" id="playBtn" aria-label="Play/Pause">▶️</button>
+                <button onclick="prevSong()" aria-label="Previous Song">⏮️ Prev</button>
+                <button onclick="nextSong()" aria-label="Next Song">Next ⏭️</button>
+                <button class="lyrics-toggle" onclick="toggleLyrics()" aria-label="Toggle Lyrics">📜 Lyrics</button>
+                <button class="lyrics-toggle" onclick="togglePlaylist()" aria-label="Toggle Playlist">🎵 Playlist</button>
+            </div>
+
+            <div class="volume-control">
+                <span role="img" aria-label="Volume">🔊</span>
+                <input type="range" min="0" max="100" value="70" id="volumeSlider" oninput="changeVolume()" aria-label="Volume Control">
+                <span id="volumeValue">70%</span>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="song-progress">
+                <div class="song-progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- Lyrics Container -->
+        <div class="lyrics-container" id="lyricsContainer">
+            <div class="lyrics-header">🎤 Lyrics</div>
+            <div class="lyrics-text" id="lyricsText">Play a song to see lyrics...</div>
+        </div>
+
+        <!-- Playlist -->
+        <div class="playlist-container">
+            <div class="playlist-header">🎵 Playlist</div>
+            <div id="playlistItems"></div>
+        </div>
+    </div>
+
+    <!-- Instagram Badge -->
+    <a href="https://instagram.com/YOUR_INSTAGRAM_HANDLE" target="_blank" class="instagram-badge" aria-label="Follow on Instagram">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+    </a>
+
+    <div class="road">
+        <div class="road-edge"></div>
+        <div class="road-line"></div>
+        <div class="road-line"></div>
+        <div class="road-line"></div>
+        <div class="road-line"></div>
+        <div class="road-line"></div>
+        <div class="road-line"></div>
+    </div>
+
+    <!-- SEO Content -->
+    <div class="seo-content">
+        <h2>Old Hindi Songs Online</h2>
+        <p>Listen to classic old Hindi songs, purane gaane, bollywood music, retro hindi songs, 90s bollywood hits, vintage indian music, classic hindi melodies, old bollywood songs online, free hindi music player, retro music india, old songs online free, classic bollywood music, hindi gaane purane, 80s hindi songs, 70s bollywood music, timeless indian songs, nostalgic hindi music</p>
+    </div>
+
+    <audio id="audioPlayer"></audio>
+
+    <script>
+        // Auto horn sound effect (using Web Audio API)
+        let audioContext;
+        let hornBuffer;
+
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playHornSound() {
+            initAudio();
+            // Create a simple horn-like beep sound
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            oscillator.frequency.setValueAtTime(400, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(300, audioContext.currentTime + 0.1);
+
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.2);
+        }
+
+        // Classic Bollywood and Hindi songs playlist with lyrics and timestamps
+        const songs = [
+            {
+                name: "Mujhse Mohabbat Ka Izhaar",
+                file: "songs/Mujhse_Mohabbat_Ka_Izhaa.mp3",
+                lyrics: [
+                    { time: 0, text: "Mujhse mohabbat ka izhaar..." },
+                    { time: 5, text: "Karte hue na ghabrana..." },
+                    { time: 10, text: "Keh do tumhe pyaar hai mujhse..." },
+                    { time: 15, text: "Ya phir dil se utar jaana..." },
+                    { time: 20, text: "Classic romantic melody from the 90s era" }
+                ]
+            },
+            {
+                name: "Tum Dil Ki Dhadkan Mein",
+                file: "songs/Tum_Dil_Ki_Dhadkan_Mein.mp3",
+                lyrics: [
+                    { time: 0, text: "Tum dil ki dhadkan mein..." },
+                    { time: 5, text: "Tum saanson mein..." },
+                    { time: 10, text: "Tum har pal mere saath ho..." },
+                    { time: 15, text: "Evergreen romantic song" }
+                ]
+            },
+            {
+                name: "Bas Ek Sanam Chahiye",
+                file: "songs/_Bas_Ek_Sanam_Chahiye_Aashiqui.mp3",
+                lyrics: [
+                    { time: 0, text: "Bas ek sanam chahiye..." },
+                    { time: 5, text: "Aashiqui ke liye..." },
+                    { time: 10, text: "Bas ek sanam chahiye..." },
+                    { time: 15, text: "Zindagi ke liye..." },
+                    { time: 20, text: "Aashiqui classic hit" }
+                ]
+            },
+            {
+                name: "Maine Pyaar Tumhi Se Kiya Hai",
+                file: "songs/Maine_Pyaar_Tumhi_Se_Kiya_Hai_-_Phool.mp3",
+                lyrics: [
+                    { time: 0, text: "Maine pyaar tumhi se kiya hai..." },
+                    { time: 5, text: "Pyaar tumhi se karunga..." },
+                    { time: 10, text: "Ab toh jeena marna tera..." },
+                    { time: 15, text: "Tere sang hi rahunga..." },
+                    { time: 20, text: "Phool Aur Kaante" }
+                ]
+            },
+            {
+                name: "जीता था जिसके लिये",
+                file: "songs/जीता_था_जिसके_लिये.mp3",
+                lyrics: [
+                    { time: 0, text: "जीता था जिसके लिये..." },
+                    { time: 5, text: "मरता था जिसके लिये..." },
+                    { time: 10, text: "वो है तू..." },
+                    { time: 15, text: "Heart touching melody" }
+                ]
+            },
+            {
+                name: "Phool Aur Kaante",
+                file: "songs/Phool_Aur_Kaante.mp3",
+                lyrics: [
+                    { time: 0, text: "Phool aur kaante..." },
+                    { time: 5, text: "Dono chun liye..." },
+                    { time: 10, text: "Tere pyaar mein..." },
+                    { time: 15, text: "Title track" }
+                ]
+            },
+            {
+                name: "Raah Mein Unse Mulaqat Ho Gayi",
+                file: "songs/Raah_Mein_Unse_Mulaqat_Ho_Gayi_.mp3",
+                lyrics: [
+                    { time: 0, text: "Raah mein unse mulaqat ho gayi..." },
+                    { time: 5, text: "Ankhen mili aur baat ho gayi..." },
+                    { time: 10, text: "Bin kahe sab kuch keh gayi aankhein..." },
+                    { time: 15, text: "Dil se dil ki rishteydaari ho gayi..." },
+                    { time: 20, text: "Vijaypath classic" }
+                ]
+            },
+            {
+                name: "Tumhein Apna Banane Ki Kasam",
+                file: "songs/Tumhein_Apna_Banane_Ki_Kasam.mp3",
+                lyrics: [
+                    { time: 0, text: "Tumhein apna banane ki kasam..." },
+                    { time: 5, text: "Kha gayi hai..." },
+                    { time: 10, text: "Dil mere dil mere..." },
+                    { time: 15, text: "Yeh naya jadoo..." },
+                    { time: 20, text: "Kisi pe chala gayi hai..." }
+                ]
+            },
+            {
+                name: "Bahut Pyar Karte Hain",
+                file: "songs/Bahut_Pyar_Karte_Hain_Tumko.mp3",
+                lyrics: [
+                    { time: 0, text: "Bahut pyar karte hain tumko sanam..." },
+                    { time: 5, text: "Kasam chaahe le lo khuda ki kasam..." },
+                    { time: 10, text: "Saajan hit song" }
+                ]
+            },
+            {
+                name: "Saaton Janam Main Tere",
+                file: "songs/Saaton_Janam_Main_Tere.mp3",
+                lyrics: [
+                    { time: 0, text: "Saaton janam main tere..." },
+                    { time: 5, text: "Saaton janam main tera..." },
+                    { time: 10, text: "Saaton janam main tere saath rahu..." },
+                    { time: 15, text: "Yeh dil chahta hai..." },
+                    { time: 20, text: "Eternal love song" }
+                ]
+            },
+        ];
+
+        let currentSongIndex = 0;
+        let isPlaying = false;
+        let lyricsVisible = false;
+        let playlistVisible = false;
+        let currentLyricIndex = 0;
+
+        const audioPlayer = document.getElementById('audioPlayer');
+        const songInfo = document.getElementById('songInfo');
+        const playBtn = document.getElementById('playBtn');
+        const progressFill = document.getElementById('progressFill');
+        const lyricsContainer = document.getElementById('lyricsContainer');
+        const lyricsText = document.getElementById('lyricsText');
+        const playlistItems = document.getElementById('playlistItems');
+        const playlistContainer = document.querySelector('.playlist-container');
+
+        // Initialize playlist
+        function renderPlaylist() {
+            playlistItems.innerHTML = songs.map((song, index) => `
+                <div class="playlist-item ${index === currentSongIndex ? 'active' : ''}" onclick="playSongFromPlaylist(${index})">
+                    <span class="playlist-number">${index + 1}</span>
+                    <span class="playlist-name">${song.name}</span>
+                    ${index === currentSongIndex && isPlaying ? '<span class="playlist-playing-icon">🎵</span>' : ''}
+                </div>
+            `).join('');
+        }
+
+        function updatePlaylistActive() {
+            renderPlaylist();
+        }
+
+        function playSongFromPlaylist(index) {
+            currentSongIndex = index;
+            loadSong(currentSongIndex);
+            if (!isPlaying) {
+                togglePlay();
+            } else {
+                audioPlayer.play();
+            }
+        }
+
+        function loadSong(index) {
+            const song = songs[index];
+            songInfo.textContent = `🎵 ${song.name} 🎵`;
+            audioPlayer.src = song.file;
+            updateLyrics();
+            updatePlaylistActive();
+            currentLyricIndex = 0;
+        }
+
+        function updateLyrics() {
+            const song = songs[currentSongIndex];
+            lyricsText.innerHTML = song.lyrics.map((line, index) =>
+                `<div class="lyrics-line" data-index="${index}">${line.text}</div>`
+            ).join('');
+        }
+
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                playBtn.textContent = '⏸️';
+                playHornSound(); // Play horn sound when starting
+                audioPlayer.play().catch(err => {
+                    console.error('Play error:', err);
+                    songInfo.textContent = '❌ Song file not found!';
+                    isPlaying = false;
+                    playBtn.textContent = '▶️';
+                });
+            } else {
+                playBtn.textContent = '▶️';
+                audioPlayer.pause();
+            }
+            updatePlaylistActive();
+        }
+
+        function nextSong() {
+            currentSongIndex = (currentSongIndex + 1) % songs.length;
+            loadSong(currentSongIndex);
+            if (isPlaying) {
+                audioPlayer.play();
+            }
+        }
+
+        function prevSong() {
+            currentSongIndex = (currentSongIndex - 1 + songs.length) % songs.length;
+            loadSong(currentSongIndex);
+            if (isPlaying) {
+                audioPlayer.play();
+            }
+        }
+
+        function changeVolume() {
+            const volume = document.getElementById('volumeSlider').value;
+            document.getElementById('volumeValue').textContent = volume + '%';
+            audioPlayer.volume = volume / 100;
+        }
+
+        function toggleLyrics() {
+            lyricsVisible = !lyricsVisible;
+            if (lyricsVisible) {
+                lyricsContainer.classList.add('show');
+            } else {
+                lyricsContainer.classList.remove('show');
+            }
+        }
+
+        function togglePlaylist() {
+            playlistVisible = !playlistVisible;
+            if (playlistVisible) {
+                playlistContainer.classList.add('show');
+            } else {
+                playlistContainer.classList.remove('show');
+            }
+        }
+
+        // Update lyrics highlighting based on time
+        audioPlayer.addEventListener('timeupdate', function() {
+            const progress = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+            progressFill.style.width = progress + '%';
+
+            // Update active lyric line
+            if (lyricsVisible) {
+                const song = songs[currentSongIndex];
+                const currentTime = audioPlayer.currentTime;
+
+                // Find the current lyric index
+                for (let i = song.lyrics.length - 1; i >= 0; i--) {
+                    if (currentTime >= song.lyrics[i].time) {
+                        if (currentLyricIndex !== i) {
+                            currentLyricIndex = i;
+
+                            // Remove active class from all lines
+                            document.querySelectorAll('.lyrics-line').forEach(line => {
+                                line.classList.remove('active');
+                            });
+
+                            // Add active class to current line
+                            const activeLine = document.querySelector(`.lyrics-line[data-index="${i}"]`);
+                            if (activeLine) {
+                                activeLine.classList.add('active');
+                                // Scroll to active line
+                                activeLine.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            }
+                        }
+                        break;
+                    }
+                }
+            }
+        });
+
+        audioPlayer.addEventListener('ended', function() {
+            nextSong();
+        });
+
+        // Initialize
+        loadSong(currentSongIndex);
+        changeVolume();
+        renderPlaylist();
+    </script>
+</body>
+</html>
